@@ -18,12 +18,12 @@ La clave identifica una tarea. Las rutas comparten sufijo para conservar página
 | Clave | Español | English | Acceso de ayuda y tarea | Permiso | Issue | Estado |
 |---|---|---|---|---|---|---|
 | home | /docs/ | /docs/en/ | Menú lateral · índice y búsqueda | V | [D02](https://github.com/picli3/sugar-docs/issues/2) | lista |
-| gpio | /docs/gpio.html | /docs/en/gpio.html | Voltajes · rastrear un GPIO sin alimentación | E | [D03](https://github.com/picli3/sugar-docs/issues/3) | pendiente |
+| gpio | /docs/gpio.html | /docs/en/gpio.html | Voltajes · rastrear un GPIO sin alimentación | E | [D03](https://github.com/picli3/sugar-docs/issues/3) | lista |
 | access | /docs/access.html | /docs/en/access.html | Acceso · registro, verificación y recuperación | V | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
 | start | /docs/start.html | /docs/en/start.html | Proyectos · crear desde plantilla, importar YAML y guardar | D | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
 | projects | /docs/projects.html | /docs/en/projects.html | Proyectos · buscar, ordenar, filtrar y marcar favoritos | C | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
 | previews | /docs/previews.html | /docs/en/previews.html | Proyectos · miniaturas y avisos de actualización | R | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
-| lifecycle | /docs/lifecycle.html | /docs/en/lifecycle.html | Proyectos · duplicar y gestionar copias | D | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
+| lifecycle | /docs/lifecycle.html | /docs/en/lifecycle.html | Proyectos · trasladar un proyecto propio a la papelera | P+E | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
 | canvas | /docs/canvas.html | /docs/en/canvas.html | Tablero · paneles, inspector, navegación y atajos | R | [D05](https://github.com/picli3/sugar-docs/issues/5) | pendiente |
 | selection | /docs/selection.html | /docs/en/selection.html | Tablero · seleccionar, agrupar, duplicar y bloquear | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | pendiente |
 | wiring | /docs/wiring.html | /docs/en/wiring.html | Conexiones · añadir, quitar y ajustar recorridos | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | pendiente |
@@ -51,7 +51,8 @@ La clave identifica una tarea. Las rutas comparten sufijo para conservar página
 | privacy | /docs/privacy.html | /docs/en/privacy.html | Privacidad · consultar tratamiento de datos | V | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
 | data | /docs/data.html | /docs/en/data.html | Cuenta · descargar datos y solicitar cierre | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
 | quotas | /docs/quotas.html | /docs/en/quotas.html | Consumo · revisar almacenamiento, límites y cuotas | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
-| ai | /docs/ai.html | /docs/en/ai.html | IA · contexto, cambios pendientes, análisis e historial | R | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
+| ai | /docs/ai.html | /docs/en/ai.html | IA · contexto y cambios pendientes al solicitar análisis | E | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
+| analyses | /docs/analyses.html | /docs/en/analyses.html | IA · consultar el historial del proyecto | R | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
 | news | /docs/news.html | /docs/en/news.html | Novedades · leer y configurar correo | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
 | unsubscribe | /docs/unsubscribe.html | /docs/en/unsubscribe.html | Correo · cancelar suscripción desde el mensaje | V | [D08](https://github.com/picli3/sugar-docs/issues/8) | pendiente |
 | yaml | /docs/yaml.html | /docs/en/yaml.html | Editor YAML · proyecto completo y fragmentos | R | [D09](https://github.com/picli3/sugar-docs/issues/9) | pendiente |

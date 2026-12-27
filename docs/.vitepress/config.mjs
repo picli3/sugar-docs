@@ -10,7 +10,8 @@ function locale(en) {
     themeConfig: {
       nav: [{ text: label, link: index }],
       sidebar: [{ text: label, items: [
-        { text: en ? 'Overview' : 'Índice', link: index }
+        { text: en ? 'Overview' : 'Índice', link: index },
+        { text: en ? 'GPIO without power' : 'GPIO sin alimentación', link: index + 'gpio.html' }
       ] }],
       ...(!en && {
         outline: { label: 'En esta página' },

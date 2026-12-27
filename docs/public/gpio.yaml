@@ -1,0 +1,27 @@
+name: GPIO 3.3 V
+nodes:
+  - id: supply
+    position: { x: 40, y: 80 }
+    block:
+      name: DC
+      function: POWER
+      ports:
+        - { id: out, label: OUT, protocol: POWER, direction: out, voltage: 3.3 }
+  - id: gate
+    position: { x: 400, y: 80 }
+    block:
+      name: U1
+      function: GPIO
+      ports:
+        - { id: vcc, label: VCC, protocol: POWER, direction: in, voltageRange: { min: 1.8, max: 3.6 } }
+        - { id: y, label: Y, protocol: GPIO, direction: out, logicVoltageFrom: vcc }
+  - id: input
+    position: { x: 760, y: 80 }
+    block:
+      name: U2
+      function: GPIO
+      ports:
+        - { id: a, label: A, protocol: GPIO, direction: in, logicVoltage: 3.3 }
+edges:
+  - { id: power, source: supply, sourcePort: out, target: gate, targetPort: vcc }
+  - { id: signal, source: gate, sourcePort: y, target: input, targetPort: a }
