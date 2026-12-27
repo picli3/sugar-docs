@@ -1,6 +1,6 @@
 # Publicar y revertir las guías
 
-`.github/workflows/publish.yml` comprueba cada pull request y cada cambio en `main`. Solo `main` puede publicar, y solo si `DOCS_PUBLISH_ENABLED` vale `true`. Hoy no está definida, así que nada se publica.
+`.github/workflows/publish.yml` comprueba cada pull request y cada cambio en `main`. Solo `main` puede publicar, y solo si `DOCS_PUBLISH_ENABLED` vale `true`. Para pausar los despliegues automáticos, cambia esa variable a `false`.
 
 La publicación copia el sitio estático a una carpeta propia. No usa la clave, el usuario ni el workflow de Sugar.
 
@@ -10,7 +10,7 @@ Requiere autorización y la ruta de [S01](https://github.com/picli3/sugar/issues
 
 1. Crea un usuario sin privilegios, sin sudo, y dale solo `/srv/sugar-docs`.
 2. Instala `deploy/docs-gateway.sh` en `/usr/local/bin/`, propiedad de root. El workflow no lo actualiza.
-3. Añade la clave pública de documentación a su `authorized_keys`, propiedad de root, con este prefijo:
+3. Usa un directorio personal propiedad de root separado del contenido publicado y un intérprete compatible con SSH. Añade la clave pública de documentación a su `authorized_keys`, propiedad de root, con este prefijo:
 
    ```text
    restrict,command="/usr/local/bin/docs-gateway.sh" ssh-ed25519 …
@@ -20,9 +20,9 @@ Requiere autorización y la ruta de [S01](https://github.com/picli3/sugar/issues
 
 ## Preparar GitHub
 
-1. Crea el entorno `docs-production`, limitado a `main` y con revisor obligatorio.
+1. Crea el entorno `docs-production`, limitado a la rama `main` y sin aprobación manual para cada entrega.
 2. En ese entorno, guarda los secretos `DOCS_SSH_KEY` y `DOCS_KNOWN_HOSTS`, y las variables `DOCS_HOST`, `DOCS_USER` y `DOCS_URL`, que termina en `/docs`.
-3. Tras la aprobación de D13, define `DOCS_PUBLISH_ENABLED` como `true` en las variables del repositorio.
+3. Para habilitar la publicación automática, define `DOCS_PUBLISH_ENABLED` como `true` en las variables del repositorio.
 
 ## Qué ocurre al publicar
 

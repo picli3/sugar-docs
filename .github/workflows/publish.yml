@@ -79,7 +79,7 @@ jobs:
           path: site.tar.gz
           retention-days: 14
   publish:
-    # Off until the owner sets DOCS_PUBLISH_ENABLED. The environment must also require a reviewer.
+    # The docs-production environment allows only the main branch.
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' && vars.DOCS_PUBLISH_ENABLED == 'true' &&
       (github.event_name == 'workflow_dispatch' ||

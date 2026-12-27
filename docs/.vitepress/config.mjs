@@ -10,6 +10,12 @@ function locale(en) {
     lang: en ? 'en' : 'es',
     description: en ? 'Build and troubleshoot diagrams in Sugar.' : 'Crea y revisa diagramas en Sugar.',
     themeConfig: {
+      notFound: {
+        title: en ? 'Guide not found' : 'Guía no encontrada',
+        quote: en ? 'Check the address or search the guides by topic.' : 'Revisa la dirección o busca la guía por tema.',
+        linkLabel: en ? 'Return to the guide index' : 'Volver al índice de guías',
+        linkText: en ? 'Browse guides' : 'Ver las guías'
+      },
       nav: [{ text: label, link: index }],
       sidebar: [
         { text: label, items: [{ text: en ? 'Overview' : 'Índice', link: index }] },

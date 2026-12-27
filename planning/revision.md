@@ -53,10 +53,9 @@ Ensayo en un contenedor con SSH y Nginx. Ver [publicación](publicacion.md).
 | /docs, páginas profundas, inglés, YAML | 301 y 200 |
 | Página inexistente e informes internos | 404 |
 
-`tests/publish.test.mjs` repite los fallos en cada ejecución e incluye commit distinto, página ausente, archivo no permitido y enlace simbólico. El workflow no se ha ejecutado en GitHub porque la rama no se ha enviado.
+`tests/publish.test.mjs` repite los fallos en cada ejecución e incluye commit distinto, página ausente, archivo no permitido y enlace simbólico. La primera ejecución en GitHub validó y empaquetó el sitio. Se instaló el artefacto manualmente.
 
-## Pendiente (D13)
+## Estado de la publicación (D13)
 
-- Aprobación expresa del propietario sobre la vista previa, incluida la revisión editorial del piloto D03.
-- [S01](https://github.com/picli3/sugar/issues/61) y [S02](https://github.com/picli3/sugar/issues/62).
-- Tras publicar, comprobar HTTPS, recarga, idioma y 404 en producción, y anotar aquí la versión.
+- Primera publicación autorizada y verificada el 27 de diciembre de 2026 con el artefacto de [d1f540c](https://github.com/picli3/sugar-docs/actions/runs/52135339305). Se comprobaron HTTPS, recarga, cambio de idioma, descargas y 404.
+- La ruta de [S01](https://github.com/picli3/sugar/issues/61) está instalada en el servidor. La integración [S02](https://github.com/picli3/sugar/issues/62) se entrega desde Sugar.
