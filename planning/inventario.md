@@ -17,7 +17,7 @@ La clave identifica una tarea. Las rutas comparten sufijo para conservar página
 
 | Clave | Español | English | Acceso de ayuda y tarea | Permiso | Issue | Estado |
 |---|---|---|---|---|---|---|
-| home | /docs/ | /docs/en/ | Menú lateral · índice y búsqueda | V | [D02](https://github.com/picli3/sugar-docs/issues/2) | pendiente |
+| home | /docs/ | /docs/en/ | Menú lateral · índice y búsqueda | V | [D02](https://github.com/picli3/sugar-docs/issues/2) | lista |
 | gpio | /docs/gpio.html | /docs/en/gpio.html | Voltajes · rastrear un GPIO sin alimentación | E | [D03](https://github.com/picli3/sugar-docs/issues/3) | pendiente |
 | access | /docs/access.html | /docs/en/access.html | Acceso · registro, verificación y recuperación | V | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
 | start | /docs/start.html | /docs/en/start.html | Proyectos · crear desde plantilla, importar YAML y guardar | D | [D04](https://github.com/picli3/sugar-docs/issues/4) | pendiente |
