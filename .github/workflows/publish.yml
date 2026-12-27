@@ -109,7 +109,7 @@ jobs:
           printf '%s\n' "$DOCS_KEY" > ~/.ssh/docs
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           trap 'rm -f ~/.ssh/docs' EXIT
-          remote() { ssh -T -i ~/.ssh/docs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$DESTINATION" "$1"; }
+          remote() { ssh -T -i ~/.ssh/docs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectionAttempts=3 -o ConnectTimeout=15 "$DESTINATION" "$1"; }
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then remote rollback < /dev/null; exit; fi
           result=$(remote "publish $GITHUB_SHA" < site.tar.gz)
           echo "$result"

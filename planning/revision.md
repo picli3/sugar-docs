@@ -57,5 +57,7 @@ Ensayo en un contenedor con SSH y Nginx. Ver [publicación](publicacion.md).
 
 ## Estado de la publicación (D13)
 
+El [primer despliegue automático](https://github.com/picli3/sugar-docs/actions/runs/52136870661) publicó `4f63fd7` tras reintentar un fallo de conexión SSH. El cliente ahora admite tres intentos de conexión antes de abortar. La orden de publicación o reversión se envía una sola vez.
+
 - Primera publicación autorizada y verificada el 27 de diciembre de 2026 con el artefacto de [d1f540c](https://github.com/picli3/sugar-docs/actions/runs/52135339305). Se comprobaron HTTPS, recarga, cambio de idioma, descargas y 404.
 - La ruta de [S01](https://github.com/picli3/sugar/issues/61) está instalada en el servidor. La integración [S02](https://github.com/picli3/sugar/issues/62) se entrega desde Sugar.
