@@ -1,0 +1,26 @@
+name: Conflicting supplies
+nodes:
+  - id: main
+    position: { x: 40, y: 40 }
+    block:
+      name: MAIN
+      function: POWER
+      ports:
+        - { id: out, label: OUT, protocol: POWER, direction: out, voltage: 5 }
+  - id: backup
+    position: { x: 40, y: 280 }
+    block:
+      name: BACKUP
+      function: POWER
+      ports:
+        - { id: out, label: OUT, protocol: POWER, direction: out, voltage: 3.3 }
+  - id: load
+    position: { x: 400, y: 160 }
+    block:
+      name: LOAD
+      function: POWER
+      ports:
+        - { id: vin, label: VIN, protocol: POWER, direction: in }
+edges:
+  - { id: first, source: main, sourcePort: out, target: load, targetPort: vin }
+  - { id: second, source: backup, sourcePort: out, target: load, targetPort: vin }

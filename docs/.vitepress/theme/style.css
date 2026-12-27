@@ -22,3 +22,12 @@
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 3px;
 }
+.screenshot {
+  display: inline-block;
+  cursor: zoom-in;
+}
+.vp-doc .screenshot img {
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}

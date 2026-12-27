@@ -1,0 +1,28 @@
+name: GPIO margins
+nodes:
+  - id: driver
+    position: { x: 40, y: 80 }
+    block:
+      name: DRIVER
+      function: GPIO
+      ports:
+        - id: y
+          label: Y
+          protocol: GPIO
+          direction: out
+          logicVoltage: 3.3
+          electrical: { drive: pushPull, vohMin: 2.7, volMax: 0.2, outputMin: 0, outputMax: 3.3, atVoltage: 3.3, conditions: Example values at 3.3 V }
+  - id: receiver
+    position: { x: 460, y: 80 }
+    block:
+      name: RECEIVER
+      function: GPIO
+      ports:
+        - id: a
+          label: A
+          protocol: GPIO
+          direction: in
+          logicVoltage: 3.3
+          electrical: { vihMin: 2, vilMax: 0.8, inputMin: 0, inputMax: 3.6, absoluteMin: -0.3, absoluteMax: 4 }
+edges:
+  - { id: signal, source: driver, sourcePort: y, target: receiver, targetPort: a }

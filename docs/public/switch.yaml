@@ -1,0 +1,40 @@
+name: Regulator, switch and gate
+nodes:
+  - id: regulator
+    position: { x: 40, y: 80 }
+    block:
+      name: LDO
+      function: POWER
+      ports:
+        - { id: vout, label: VOUT, protocol: POWER, direction: out, voltage: 3.3 }
+  - id: switch
+    position: { x: 360, y: 80 }
+    block:
+      name: SW
+      function: POWER
+      ports:
+        - { id: vin, label: VIN, protocol: POWER, direction: in, voltageRange: { min: 1, max: 5.5 } }
+        - { id: vout, label: VOUT, protocol: POWER, direction: out, voltageFrom: vin, compatibleWith: [GPIO, ANALOG] }
+  - id: gate
+    position: { x: 680, y: 80 }
+    block:
+      name: GATE
+      function: GPIO
+      ports:
+        - { id: vcc, label: VCC, protocol: POWER, direction: in, voltageRange: { min: 1.8, max: 3.6 } }
+        - { id: y, label: Y, protocol: GPIO, direction: out, logicVoltageFrom: vcc }
+  - id: mcu
+    position: { x: 1000, y: 80 }
+    block:
+      name: MCU
+      function: GPIO
+      ports:
+        - { id: a, label: A, protocol: GPIO, direction: in, logicVoltage: 3.3 }
+        - { id: pg, label: PG, protocol: GPIO, direction: in, logicVoltage: 3.3 }
+        - { id: adc, label: ADC, protocol: ANALOG, direction: in }
+edges:
+  - { id: e1, source: regulator, sourcePort: vout, target: switch, targetPort: vin }
+  - { id: e2, source: switch, sourcePort: vout, target: gate, targetPort: vcc }
+  - { id: e3, source: gate, sourcePort: y, target: mcu, targetPort: a }
+  - { id: e4, source: switch, sourcePort: vout, target: mcu, targetPort: pg }
+  - { id: e5, source: switch, sourcePort: vout, target: mcu, targetPort: adc }

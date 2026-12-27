@@ -19,12 +19,16 @@ Necesitas una cuenta **dev** o **Admin**. En **Proyectos**, elige **Importar YAM
 2. Observa que **Y** muestra `? V` y **A** conserva `3.3 V`.
 3. Abre **Voltajes**. Verás **Falta un nivel** en la conexión entre Y y A. El intervalo que aparece en VCC indica qué admite la entrada. Por sí solo no determina el voltaje que recibe.
 
+![Aviso Falta un nivel entre U1 · Y y U2 · A](/images/es/gpio.png)
+
 ## Rastrear y reconectar {#trace}
 
 1. Selecciona **U1**. En **Propiedades → Puertos**, despliega **Y**.
 2. Lee **Recorrido hasta la fuente**. El recorrido termina en **VCC** porque falta el cable que lo alimenta.
 3. Arrastra desde el conector **OUT** de **DC** hasta **VCC** de **U1**. Vuelve a abrir **Y** si se cerró el panel.
 4. Comprueba que el recorrido ahora llega a **DC · OUT**, que **Y** vuelve a mostrar `↳ 3.3 V` y que **Voltajes** muestra ✓. Guarda si quieres conservar la revisión.
+
+![Recorrido de Y hasta la fuente DC a través de VCC](/images/es/gpio-trace.png)
 
 ## Si el resultado es distinto {#checks}
 

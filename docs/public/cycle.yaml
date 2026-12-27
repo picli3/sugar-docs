@@ -1,0 +1,21 @@
+name: Supply cycle
+nodes:
+  - id: a
+    position: { x: 40, y: 80 }
+    block:
+      name: SW-A
+      function: POWER
+      ports:
+        - { id: in, label: IN, protocol: POWER, direction: in }
+        - { id: out, label: OUT, protocol: POWER, direction: out, voltageFrom: in }
+  - id: b
+    position: { x: 400, y: 80 }
+    block:
+      name: SW-B
+      function: POWER
+      ports:
+        - { id: in, label: IN, protocol: POWER, direction: in }
+        - { id: out, label: OUT, protocol: POWER, direction: out, voltageFrom: in }
+edges:
+  - { id: go, source: a, sourcePort: out, target: b, targetPort: in }
+  - { id: back, source: b, sourcePort: out, target: a, targetPort: in }

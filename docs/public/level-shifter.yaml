@@ -1,0 +1,39 @@
+name: I2C level shifter
+nodes:
+  - id: supply
+    position: { x: 40, y: 40 }
+    block:
+      name: PMIC
+      function: POWER
+      ports:
+        - { id: v18, label: 1V8, protocol: POWER, direction: out, voltage: 1.8 }
+        - { id: v33, label: 3V3, protocol: POWER, direction: out, voltage: 3.3 }
+  - id: sensor
+    position: { x: 40, y: 280 }
+    block:
+      name: SENSOR
+      function: I2C
+      ports:
+        - { id: i2c, label: I2C, protocol: I2C, direction: bidirectional, logicVoltage: 1.8 }
+  - id: shifter
+    position: { x: 400, y: 160 }
+    block:
+      name: SHIFT
+      function: I2C
+      ports:
+        - { id: vlv, label: VLV, protocol: POWER, direction: in }
+        - { id: vhv, label: VHV, protocol: POWER, direction: in }
+        - { id: lv, label: LV, protocol: I2C, direction: bidirectional, logicVoltageFrom: vlv }
+        - { id: hv, label: HV, protocol: I2C, direction: bidirectional, logicVoltageFrom: vhv }
+  - id: mcu
+    position: { x: 760, y: 160 }
+    block:
+      name: MCU
+      function: I2C
+      ports:
+        - { id: i2c, label: I2C0, protocol: I2C, direction: bidirectional, logicVoltage: 3.3 }
+edges:
+  - { id: p1, source: supply, sourcePort: v18, target: shifter, targetPort: vlv }
+  - { id: p2, source: supply, sourcePort: v33, target: shifter, targetPort: vhv }
+  - { id: low, source: sensor, sourcePort: i2c, target: shifter, targetPort: lv }
+  - { id: high, source: shifter, sourcePort: hv, target: mcu, targetPort: i2c }

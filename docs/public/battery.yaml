@@ -1,0 +1,26 @@
+name: Battery 6 V
+nodes:
+  - id: battery
+    position: { x: 40, y: 80 }
+    block:
+      name: BAT
+      function: POWER
+      ports:
+        - { id: out, label: OUT, protocol: POWER, direction: out, voltage: 6 }
+  - id: sensor
+    position: { x: 400, y: 80 }
+    block:
+      name: SENSE
+      function: POWER
+      ports:
+        - { id: rail, label: RAIL, protocol: POWER, direction: bidirectional }
+  - id: motor
+    position: { x: 760, y: 80 }
+    block:
+      name: LOAD
+      function: POWER
+      ports:
+        - { id: vin, label: VIN, protocol: POWER, direction: in, voltageRange: { min: 4.5, max: 9 } }
+edges:
+  - { id: e1, source: battery, sourcePort: out, target: sensor, targetPort: rail }
+  - { id: e2, source: sensor, sourcePort: rail, target: motor, targetPort: vin }
