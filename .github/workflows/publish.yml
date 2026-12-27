@@ -1,0 +1,130 @@
+name: Check and publish guides
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Run on main to return to the previously published guides
+        type: choice
+        options: [rollback]
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  # Sugar version the guides describe. Update it together with planning/inventario.md.
+  SUGAR_SHA: 975ec5fe9ef4336036bd45e7788c4b434895ca70
+jobs:
+  secrets:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan the whole history
+        run: >-
+          docker run --rm --network none -v "$PWD:/repo:ro"
+          ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner
+  check:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: picli3/sugar
+          ref: ${{ env.SUGAR_SHA }}
+          path: .sugar
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm ci --omit=dev --ignore-scripts
+        working-directory: .sugar/api
+      - name: Translations, links and publishing script
+        run: npm test
+      - name: YAML examples
+        run: |
+          node scripts/check-examples.mjs
+          node scripts/check-gpio.mjs
+        env:
+          SUGAR_DIR: .sugar
+      - name: Build
+        run: |
+          npm run build
+          printf '%s' "$GITHUB_SHA" > docs/.vitepress/dist/version.txt
+          node scripts/check-dist.mjs
+      - name: Browser
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          timeout 30 bash -c 'until curl -fsS -o /dev/null http://127.0.0.1:4173/docs/; do sleep 1; done'
+          CHROME=$(command -v google-chrome) node scripts/check-browser.mjs
+      - name: Pack the static site
+        run: tar -czf site.tar.gz --owner=0 --group=0 -C docs/.vitepress/dist .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site.tar.gz
+          retention-days: 14
+  publish:
+    # Off until the owner sets DOCS_PUBLISH_ENABLED. The environment must also require a reviewer.
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && vars.DOCS_PUBLISH_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && needs.secrets.result == 'success' && needs.check.result == 'success'))
+    needs: [secrets, check]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: docs-production
+    concurrency:
+      group: docs-production
+      cancel-in-progress: false
+    env:
+      DOCS_KEY: ${{ secrets.DOCS_SSH_KEY }}
+      KNOWN_HOSTS: ${{ secrets.DOCS_KNOWN_HOSTS }}
+      DESTINATION: ${{ vars.DOCS_USER }}@${{ vars.DOCS_HOST }}
+      SITE_URL: ${{ vars.DOCS_URL }}
+    steps:
+      - if: github.event_name == 'push'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+      - name: Publish, or roll back if the live version is wrong
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DOCS_KEY" > ~/.ssh/docs
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/docs' EXIT
+          remote() { ssh -T -i ~/.ssh/docs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$DESTINATION" "$1"; }
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then remote rollback < /dev/null; exit; fi
+          result=$(remote "publish $GITHUB_SHA" < site.tar.gz)
+          echo "$result"
+          for attempt in 1 2 3 4 5; do
+            live=$(curl -fsS --max-time 10 "$SITE_URL/version.txt" || true)
+            [[ "$live" == "$GITHUB_SHA" ]] && exit 0
+            sleep 3
+          done
+          echo '::error::Could not verify the public release.'
+          if [[ "$result" =~ ^published\ $GITHUB_SHA\ ([a-f0-9]{40}|initial)$ ]]; then
+            prior=${BASH_REMATCH[1]}
+            remote "undo $GITHUB_SHA $prior" < /dev/null
+            if [[ "$prior" != initial ]]; then
+              restored=$(curl -fsS --max-time 10 "$SITE_URL/version.txt")
+              [[ "$restored" == "$prior" ]] || { echo '::error::Rollback verification failed'; exit 1; }
+            fi
+          fi
+          exit 1
