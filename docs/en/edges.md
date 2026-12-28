@@ -38,6 +38,8 @@ In `nodes`, each annotation requires `ports: []`. Both `width` and `height` acce
 
 It is easier to create notes with [Text or Image](./annotations.md) and use YAML for small changes.
 
+For text notes, `showAuthor: true` enables [Show author](./annotations.md#author). Omitting it hides the signature. Sugar verifies `author` when saving. Leave that identifier out of templates.
+
 ## If your results differ {#checks}
 
 - **The source or target port does not exist.** Compare the `id` values, not the visible names.

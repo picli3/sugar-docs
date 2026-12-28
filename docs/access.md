@@ -2,6 +2,19 @@
 
 Entra con tu correo y contraseña. **Crear cuenta** y **Olvidé mi contraseña** solo aparecen si el administrador de tu instalación los ha habilitado. Si no los ves, pídele la cuenta o el cambio.
 
+## Entrar con Google, GitHub o X {#external}
+
+**Si ya usas Sugar**, entra como siempre y [conecta el proveedor desde tu cuenta](./security.md#methods). Así mantienes tus proyectos y permisos. Que dos cuentas tengan el mismo correo no las vincula automáticamente.
+
+1. En la pantalla de entrada, elige **Continuar con Google**, **Continuar con GitHub** o **Continuar con X**. Solo aparecen los proveedores habilitados en tu instalación.
+2. Elige la cuenta en el sitio del proveedor y vuelve a Sugar en el mismo navegador. Si ya está vinculada, completa el segundo factor cuando se solicite.
+3. Si es tu primera vez y el registro está abierto, Sugar puede pedirte un correo. Abre el enlace de verificación en ese navegador antes de 10 minutos.
+4. Revisa el idioma y tus preferencias de novedades. Pulsa **Crear cuenta**. Puedes [añadir una contraseña](./security.md#passwordless) más adelante.
+
+Si cancelas o el intento caduca, empieza de nuevo desde Sugar. Si no aparece tu proveedor, usa otro método que ya tengas conectado. [Recuperar la contraseña](./access.md#recover) también permite establecer la primera cuando hay un correo verificado y la recuperación está habilitada.
+
+![Ejemplo de entrada con los tres proveedores habilitados en una instalación de prueba](/images/es/access.png)
+
 ## Crear una cuenta {#register}
 
 1. En la pantalla de entrada, pulsa **Crear cuenta**.
@@ -12,8 +25,6 @@ Entra con tu correo y contraseña. **Crear cuenta** y **Olvidé mi contraseña**
 6. Pulsa **Verificar y crear cuenta** y entra.
 
 La cuenta nueva tiene el rol **dev**: puede crear proyectos y bloques propios.
-
-![Pantalla de entrada con las opciones Olvidé mi contraseña y Crear cuenta](/images/es/access.png)
 
 ## Recuperar la contraseña {#recover}
 

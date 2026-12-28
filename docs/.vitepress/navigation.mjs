@@ -37,7 +37,7 @@ export default [
   ]],
   ['Cuenta e IA', 'Account and AI', [
     ['profile', 'Perfil y preferencias', 'Profile and preferences'],
-    ['security', 'Contraseña y sesiones', 'Password and sessions'],
+    ['security', 'Seguridad y sesiones', 'Security and sessions'],
     ['privacy', 'Privacidad', 'Privacy'],
     ['data', 'Tus datos', 'Your data'],
     ['quotas', 'Consumo y límites', 'Usage and limits'],

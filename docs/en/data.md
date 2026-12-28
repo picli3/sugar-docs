@@ -14,6 +14,8 @@ The ZIP is a backup copy. Sugar cannot import it as a whole, but you can [import
 
 ## Close your account {#close}
 
+If you sign in through a provider and have no Sugar password, [add one first](./security.md#passwordless).
+
 1. Download your data first.
 2. Expand **Close my account** and read the consequences.
 3. Enter your email and current password.

@@ -14,6 +14,8 @@ El ZIP sirve como copia. Sugar no lo importa entero, pero puedes [importar cada 
 
 ## Cerrar la cuenta {#close}
 
+Si entras con un proveedor y no tienes contraseña de Sugar, [añade una primero](./security.md#passwordless).
+
 1. Descarga antes tus datos.
 2. Despliega **Cerrar mi cuenta** y lee las consecuencias.
 3. Escribe tu correo y tu contraseña actual.

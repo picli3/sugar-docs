@@ -31,7 +31,7 @@ async function client(email, secret = password) {
 
 const admin = await client(process.env.SUGAR_ADMIN, process.env.SUGAR_ADMIN_PASSWORD)
 // Only the simulated provider of a test instance can use this token.
-await admin('PUT', '/ai', { provider: 'deepseek', model: 'deepseek-chat', enabled: true, token: 'synthetic-token' })
+if (!only.length || only.includes('ai')) await admin('PUT', '/ai', { provider: 'deepseek', model: 'deepseek-chat', enabled: true, token: 'synthetic-token' })
 const run = Date.now().toString(36).slice(-4)
 
 async function capture(lang) {
@@ -111,6 +111,10 @@ async function capture(lang) {
       const page = await context.newPage()
       page.on('dialog', dialog => dialog.accept())
       try {
+        // Display the available options without connecting to any identity provider.
+        if (name === 'access') await page.route(/\/api\/(registration|recovery)$/, route => route.fulfill({ json: { enabled: true } }))
+        if (name === 'access') await page.route('**/api/auth/external', route =>
+          route.fulfill({ json: { providers: ['google', 'github', 'x'] } }))
         await page.goto(base)
         const target = await action(page)
         await page.evaluate(() => document.fonts.ready)
@@ -162,16 +166,16 @@ async function capture(lang) {
   const scroll = (locator, block = 'start') => locator.evaluate((element, block) => element.scrollIntoView({ block }), block)
 
   // Getting started
-  shot('access', async page => { await tall(page); await page.locator('.login-language select, select.login-language').first().selectOption(lang); await page.waitForTimeout(300); return page.locator('.login-card') }, { signedIn: false })
+  shot('access', async page => { await tall(page); await page.locator('.login-card header button[lang=' + lang + ']').click(); await page.waitForTimeout(300); return page.locator('.login-card') }, { signedIn: false })
   shot('start', async page => { await page.getByRole('button', { name: L('Nuevo proyecto', 'New project') }).click(); const form = page.locator('.inline-form'); await form.locator('input').fill(L('Mi primer sensor', 'My first sensor')); await form.locator('select').selectOption('sensor-node') })
-  shot('projects', async page => { await page.locator('.project-card').first().waitFor(); await page.getByRole('button', { name: L('Filtros avanzados', 'Advanced filters') }).or(page.locator('summary', { hasText: L('Filtros avanzados', 'Advanced filters') })).first().click() })
+  shot('projects', async page => { await page.setViewportSize({ width: 1180, height: 1020 }); await page.locator('.project-card').first().waitFor(); await page.getByRole('button', { name: L('Filtros avanzados', 'Advanced filters') }).or(page.locator('summary', { hasText: L('Filtros avanzados', 'Advanced filters') })).first().click() })
   shot('previews', async page => { const card = page.locator('.project-card', { hasText: L('Proyecto A', 'Project A') }); await card.scrollIntoViewIfNeeded(); await card.locator('img, svg').first().waitFor(); await page.waitForTimeout(900); return card })
   // Board
   shot('canvas', async page => { await open(page, 'YAML reference'); await select(page, 'Sensor'); await fit(page) })
   shot('selection', async page => { await open(page, 'Regulator, switch and gate'); await node(page, 'LDO').locator('.node-header').click({ modifiers: ['Shift'] }); await node(page, 'SW').locator('.node-header').click({ modifiers: ['Shift'] }); await page.keyboard.press('Control+g'); await page.keyboard.press('l'); await page.getByRole('button', { name: L('Desbloquear', 'Unlock') }).waitFor() })
   shot('wiring', async page => { await open(page, 'I2C level shifter'); await wire(page, 0); await fit(page); await page.locator('.edge-route-control').first().waitFor() })
   shot('properties', async page => { await tall(page); await open(page, 'YAML reference'); await select(page, 'Sensor'); await panel(page).getByText(L('Propiedades del bloque', 'Block properties')).first().scrollIntoViewIfNeeded(); return part(page, panel(page), null, 640) })
-  shot('annotations', async page => { await page.setViewportSize({ width: 1300, height: 640 }); await open(page, 'I2C 3.3 V'); await page.getByRole('button', { name: L('Agregar texto', 'Add text') }).click(); await page.locator('#annotation-content').fill(L('Revisar pull-ups', 'Check pull-ups')) })
+  shot('annotations', async page => { await page.setViewportSize({ width: 1300, height: 860 }); await open(page, 'I2C 3.3 V'); await page.getByRole('button', { name: L('Agregar texto', 'Add text') }).click(); await page.locator('#annotation-content').fill(L('Revisar pull-ups', 'Check pull-ups')); await page.getByRole('checkbox', { name: L('Mostrar autor', 'Show author') }).check() })
   shot('drafts', async page => { await open(page, 'I2C open drain'); await page.keyboard.press('Control+a'); await page.keyboard.press('ArrowDown'); await page.locator('.save-cloud[data-state=savePending]').waitFor(); await page.waitForTimeout(1200); await page.reload(); await page.getByRole('button', { name: L('Recuperar cambios', 'Recover changes') }).waitFor() })
   shot('revisions', async page => { await tall(page); await open(page, 'YAML reference'); await tab(page, L('Historial', 'History')); const box = page.locator('.compare-box'); await box.locator('select').first().locator('option').nth(2).waitFor({ state: 'attached' }); await box.locator('select').nth(0).selectOption({ label: 'v1' }); await box.locator('select').nth(1).selectOption({ label: 'v2' }); await box.locator('button').first().click(); await page.locator('.diff').waitFor(); return panel(page) })
   // Library
@@ -189,7 +193,7 @@ async function capture(lang) {
   const share = await api('POST', `/projects/${ids['level-shifter']}/share`, { expiresAt: null })
   shot('viewer', async page => { await page.goto(base + share.path); await page.locator('.vue-flow__node').first().waitFor(); await page.waitForTimeout(500); await node(page, 'SHIFT').locator('.node-header').click(); await page.locator('.embed-details').waitFor() }, { signedIn: false })
   // Account
-  shot('profile', async page => settings(page, L('Perfil y preferencias', 'Profile and preferences')))
+  shot('profile', async page => { await settings(page, L('Perfil y preferencias', 'Profile and preferences')); await page.setViewportSize({ width: 1280, height: 1100 }) })
   shot('security', async page => settings(page, L('Seguridad y sesiones', 'Security and sessions')))
   shot('quotas', async page => settings(page, L('Almacenamiento', 'Storage')))
   shot('news', async page => settings(page, L('Notificaciones', 'Notifications')))

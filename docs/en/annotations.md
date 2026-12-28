@@ -11,6 +11,16 @@ Notes help explain a diagram. They have no ports, cannot be wired and are not se
 
 ![Selected text note and its formatting controls](/images/en/annotations.png)
 
+## Show who wrote a text note {#author}
+
+1. Select the text note. Under **Properties**, enable **Show author**.
+2. Check the name and [profile photo](./profile.md#photo) inside the frame. If the name is missing, Sugar shows a member identifier. Save the revision to share the change with your team.
+3. Clear the checkbox to hide the signature. Editing someone else’s text preserves the original author.
+
+Sugar records who creates each text note. If you import a project, its text notes are attributed to you. Typing another author in YAML cannot override verified authorship. Older notes without a recorded author have a disabled checkbox.
+
+Only the team sees the signature. It stays out of public views, shared links and diagram exports.
+
 ## Image {#image}
 
 1. Click **Image**.

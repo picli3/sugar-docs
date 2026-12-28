@@ -2,6 +2,8 @@
 
 Cualquier persona con acceso puede recorrer el tablero, abrir los paneles y consultar los voltajes. Las herramientas de edición solo aparecen con permiso.
 
+El icono del libro abre la guía de la herramienta en otra pestaña. En **Ayuda** puedes buscar por tema sin cerrar el proyecto ni perder los cambios pendientes. Pulsa **?** fuera de los campos de texto para consultar los atajos.
+
 ## Paneles {#panels}
 
 | Botón o pestaña | Uso | Tecla |
@@ -12,7 +14,7 @@ Cualquier persona con acceso puede recorrer el tablero, abrir los paneles y cons
 | Historial | Revisiones y comparación | **H** |
 | Configuración | Visibilidad, enlaces, miembros y GitHub | **Ctrl + ,** |
 | IA | Análisis guardados y nuevas consultas | **I** |
-| Ayuda | Referencia breve dentro de Sugar | |
+| Ayuda | Índice de guías y referencia rápida | |
 
 El panel empieza oculto. Se abre al pulsar un bloque o con el botón **Panel**. Arrastra su borde para cambiar el ancho y haz doble clic para restablecerlo.
 

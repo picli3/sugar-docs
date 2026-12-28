@@ -27,6 +27,8 @@ Elige otra fecha y pulsa **Compartir** de nuevo. Se aplica al mismo enlace y a t
 
 Pulsa **Revocar enlace privado**. El enlace y sus inserciones dejan de funcionar para todo el mundo. Las copias descargadas se conservan.
 
+Los enlaces y las inserciones ocultan la [firma de los textos](./annotations.md#author), incluso si está activada en el tablero. El contenido de cada nota sí es visible.
+
 ## Si el resultado es distinto {#checks}
 
 - **«Guarda la configuración antes de compartir».** Pulsa **Guardar configuración** y repite.

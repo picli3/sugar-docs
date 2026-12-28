@@ -12,7 +12,11 @@ La descripción completa y actualizada está en Sugar. Ábrela con **Privacidad 
 | Correo | Tú, los administradores y quien te haya añadido a un proyecto |
 | Nombre público | Quien vea tus proyectos o contribuciones |
 
+La [foto y la firma de los textos](./annotations.md#author) solo las ve el equipo del proyecto.
+
 ## Qué sale de Sugar {#external}
+
+Sugar guarda un identificador al vincular un proveedor. Los tokens de inicio de sesión no se conservan. Google y GitHub pueden completar el [perfil](./profile.md#photo). La autorización de repositorios de GitHub es independiente.
 
 - **IA:** solo cuando pides un análisis. Consulta [qué se envía](./ai.md#context).
 - **GitHub:** solo los proyectos cuyo destino autoriza su propietario.

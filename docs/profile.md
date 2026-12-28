@@ -15,7 +15,18 @@ Elige **Español** o **English**, y **Claro** u **Oscuro**. El cambio es inmedia
 
 Así te verán las demás personas en proyectos, historiales y enlaces. Si lo dejas vacío, aparecerás como **Usuario de Sugar**. Tu correo solo lo ven los administradores y quien te haya añadido a un proyecto.
 
+## Añadir o quitar la foto {#photo}
+
+1. En **Perfil público**, pulsa **Añadir foto** o **Reemplazar foto**. Elige un archivo PNG, JPEG o WebP de hasta 1 MB.
+2. Revisa el recorte cuadrado y pulsa **Guardar foto**. Sugar elimina los metadatos. Con **Quitar foto** retiras la imagen.
+
+Tu foto aparece en los [textos con autor](./annotations.md#author) para el equipo del proyecto. La vista compartida por enlace no la muestra.
+
+Al entrar o conectar Google o GitHub, Sugar puede completar los campos vacíos con tu nombre de Google o usuario de GitHub y una miniatura. Si ya elegiste o eliminaste un valor en Sugar, se respeta esa decisión. Si la foto no se descarga, puedes añadirla después.
+
 ## Verificar o cambiar el correo {#email}
+
+Si entras con un proveedor y no tienes contraseña de Sugar, [añade una primero](./security.md#passwordless).
 
 Un correo verificado te permite recuperar la contraseña.
 

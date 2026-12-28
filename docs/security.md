@@ -1,6 +1,22 @@
-# Contraseña y sesiones
+# Seguridad y sesiones
 
-Abre **Configuración → Seguridad y sesiones**.
+Abre **Configuración → Seguridad y sesiones** para ver cómo puedes entrar y qué sesiones siguen abiertas.
+
+## Conectar o retirar un método {#methods}
+
+En **Métodos de acceso** puedes vincular una cuenta por proveedor. Todos los métodos conectados abren la misma cuenta de Sugar.
+
+1. Junto a Google, GitHub o X, pulsa **Conectar**. Si el proveedor no aparece, consulta al administrador.
+2. Introduce tu contraseña actual si la tienes y el segundo factor si está activo. Si aún no tienes contraseña y Sugar pide un acceso reciente, sal y vuelve a entrar. Dispones de 10 minutos para hacer el cambio.
+3. Pulsa **Continuar con** el proveedor elegido, selecciona la cuenta correcta y regresa a Sugar. Comprueba que figura la fecha de conexión.
+
+Para desconectar un proveedor, pulsa **Retirar** y confirma. Se cierran las demás sesiones. Si es tu único método disponible, añade otro antes. Retirar GitHub conserva la [sincronización de repositorios](./github.md). Una identidad vinculada a otra cuenta de Sugar no se puede conectar aquí.
+
+## Añadir la primera contraseña {#passwordless}
+
+Si ves **Sin contraseña**, pulsa **Añadir contraseña**. Usa al menos 12 caracteres y como máximo 72 bytes UTF-8. Confirma con el segundo factor si se solicita. Las otras sesiones se cierran y puedes seguir usando el proveedor.
+
+Necesitarás la contraseña para cambiar el correo, configurar el autenticador, autorizar repositorios de GitHub o cerrar la cuenta.
 
 ## Cambiar la contraseña {#password}
 

@@ -21,6 +21,8 @@ El archivo lleva el nombre del proyecto. SVG y PNG incluyen una marca discreta d
 
 Incluye bloques, notas, posiciones, conexiones y las direcciones de las imágenes. **No incluye los archivos de imagen, los esquemas KiCad, el historial ni los miembros.** Para descargar todo lo tuyo, usa la [copia de datos](./data.md).
 
+La [firma de los textos](./annotations.md#author) queda fuera de PNG y SVG. El YAML exportado omite los identificadores de autor. Si necesitas que un crédito aparezca en la imagen, escríbelo en el contenido del texto.
+
 ## Si el resultado es distinto {#checks}
 
 - **La exportación no coincide con lo que ven otras personas.** Tienes cambios sin guardar.

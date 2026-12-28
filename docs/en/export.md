@@ -21,6 +21,8 @@ The file is named after the project. SVG and PNG include a small Sugar mark.
 
 It includes blocks, notes, positions, connections and image addresses. **It does not include image files, KiCad schematics, history or members.** To download everything you own, use the [data copy](./data.md).
 
+PNG and SVG omit [text signatures](./annotations.md#author). Exported YAML leaves out author IDs. To include a credit in the image, write it in the note itself.
+
 ## If your results differ {#checks}
 
 - **The export differs from what other people see.** You have unsaved changes.

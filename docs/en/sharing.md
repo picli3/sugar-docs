@@ -27,6 +27,8 @@ Choose another date and click **Share** again. It applies to the same link and a
 
 Click **Revoke private link**. The link and its embeds stop working for everyone. Downloaded copies remain.
 
+Links and embeds hide [text signatures](./annotations.md#author) even when enabled on the board. The text of each note is still visible.
+
 ## If your results differ {#checks}
 
 - **“Save settings before sharing”.** Click **Save settings** and try again.

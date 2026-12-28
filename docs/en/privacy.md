@@ -12,7 +12,11 @@ The full, current description is inside Sugar. Open it with **Privacy and help**
 | Email | You, administrators and whoever added you to a project |
 | Public name | Anyone who sees your projects or contributions |
 
+Only the project team sees [profile photos and text signatures](./annotations.md#author).
+
 ## What leaves Sugar {#external}
+
+Sugar stores an identifier when you link a provider. It does not retain sign-in tokens. Google and GitHub can fill in your [profile](./profile.md#photo). GitHub repository authorization is separate.
 
 - **AI:** only when you request an analysis. See [what is sent](./ai.md#context).
 - **GitHub:** only projects whose owner authorizes a destination.

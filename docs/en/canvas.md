@@ -2,6 +2,8 @@
 
 Anyone with access can explore the board, open its panels and check voltages. Editing tools only appear if you have permission.
 
+The book icon opens the guide for that tool in a new tab. Use **Help** to browse topics without closing the project or losing pending edits. Press **?** outside text fields to see shortcuts.
+
 ## Panels {#panels}
 
 | Button or tab | Purpose | Key |
@@ -12,7 +14,7 @@ Anyone with access can explore the board, open its panels and check voltages. Ed
 | History | Revisions and comparison | **H** |
 | Settings | Visibility, links, members and GitHub | **Ctrl + ,** |
 | AI | Saved analyses and new requests | **I** |
-| Help | Short reference inside Sugar | |
+| Help | Guide index and quick reference | |
 
 The panel starts hidden. It opens when you click a block or the **Panel** button. Drag its edge to resize it and double-click to reset the width.
 

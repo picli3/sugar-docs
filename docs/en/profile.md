@@ -15,7 +15,18 @@ Choose **Español** or **English**, and **Light** or **Dark**. The change is imm
 
 This is how other people see you in projects, histories and links. If you leave it empty, you appear as **Sugar user**. Only administrators and whoever added you to a project can see your email.
 
+## Add or remove a photo {#photo}
+
+1. Under **Public profile**, click **Add photo** or **Replace photo**. Choose a PNG, JPEG or WebP file up to 1 MB.
+2. Check the square crop and click **Save photo**. Sugar removes metadata. Click **Remove photo** to take the image down.
+
+Your project team sees the photo on [text notes with authors](./annotations.md#author). The shared link view hides it.
+
+When you sign in with or connect Google or GitHub, Sugar can fill empty fields with your Google name or GitHub username and a thumbnail. Sugar respects values you have explicitly edited or removed. If the photo download fails, you can add it later.
+
 ## Verify or change your email {#email}
+
+If you sign in through a provider and have no Sugar password, [add one first](./security.md#passwordless).
 
 A verified email lets you recover your password.
 

@@ -11,9 +11,11 @@ La búsqueda ignora mayúsculas y solo mira el nombre. Para volver a la lista co
 
 ## Ordenar y filtrar {#filters}
 
+Usa **Tab** para recorrer los controles y **Entrar** para aplicar la búsqueda. En una pantalla táctil, toca la lupa.
+
 - Cambia entre **Mosaico** y **Lista**. En **Lista** puedes ordenar pulsando las cabeceras.
 - Abre **Filtros avanzados** para elegir **Ordenar por** y **Dirección**.
-- Despliega **Filtrar por fechas y tamaño** para acotar la creación, la última modificación o los bytes. Pulsa **Aplicar filtros**.
+- En el mismo panel, usa **Filtrar por fechas y tamaño** para acotar la creación, la última modificación o los bytes. Pulsa **Aplicar filtros**.
 - **Limpiar filtros** los quita todos.
 
 Las fechas se interpretan en UTC. El tamaño es el del YAML actual. Si no eliges un orden, verás primero los creados más recientemente.
