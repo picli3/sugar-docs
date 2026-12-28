@@ -61,3 +61,11 @@ El [primer despliegue automático](https://github.com/picli3/sugar-docs/actions/
 
 - Primera publicación autorizada y verificada el 27 de diciembre de 2026 con el artefacto de [d1f540c](https://github.com/picli3/sugar-docs/actions/runs/52135339305). Se comprobaron HTTPS, recarga, cambio de idioma, descargas y 404.
 - La ruta de [S01](https://github.com/picli3/sugar/issues/61) está instalada en el servidor. La integración [S02](https://github.com/picli3/sugar/issues/62) se entrega desde Sugar.
+
+## Actualización de cuenta y colaboración · 28 de diciembre de 2026
+
+Referencia de [Sugar a2fb3d2](https://github.com/picli3/sugar/commit/a2fb3d22dab62664305f99a35a822b4dac2800c0). Esta revisión amplía la anterior con los cambios de acceso, perfil y autoría, los controles de las colecciones y la ayuda contextual.
+
+- Se renovaron nueve capturas por idioma con datos ficticios en una instalación desechable. La pantalla de acceso simula las opciones de alta, recuperación y proveedores para enseñar su ubicación. La disponibilidad depende de la instalación.
+- Los recorridos de navegador de Sugar `web/test-support/external-access.cjs` y `web/test-support/text-authors.cjs` pasaron contra la interfaz local. Usan respuestas simuladas y dos identidades ficticias para la atribución de textos. No se utilizaron cuentas reales de Google, GitHub ni X.
+- Pasaron las cuatro pruebas de documentación, los diez archivos YAML, los dieciocho fragmentos y las comprobaciones de GPIO. Se compiló el sitio y se verificaron los archivos públicos. Chrome recorrió las 96 páginas en escritorio y móvil y comprobó navegación, búsqueda e idioma también en tablet.

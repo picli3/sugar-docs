@@ -11,9 +11,11 @@ The search ignores case and only checks the name. To see the full list again, cl
 
 ## Sort and filter {#filters}
 
+Use **Tab** to move between controls and **Enter** to run a search. On a touchscreen, tap the magnifying glass.
+
 - Switch between **Grid** and **List**. In **List** you can sort by clicking the headers.
 - Open **Advanced filters** to choose **Sort by** and **Direction**.
-- Expand **Filter by date and size** to narrow by creation, last change or bytes. Click **Apply filters**.
+- In the same panel, use **Filter by date and size** to narrow by creation, last change or bytes. Click **Apply filters**.
 - **Clear filters** removes them all.
 
 Dates use UTC. Size refers to the current YAML. Unless you choose an order, the most recently created projects come first.

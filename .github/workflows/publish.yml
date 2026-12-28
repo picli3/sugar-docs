@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 env:
   # Sugar version the guides describe. Update it together with planning/inventario.md.
-  SUGAR_SHA: 975ec5fe9ef4336036bd45e7788c4b434895ca70
+  SUGAR_SHA: a2fb3d22dab62664305f99a35a822b4dac2800c0
 jobs:
   secrets:
     if: github.event_name != 'workflow_dispatch'

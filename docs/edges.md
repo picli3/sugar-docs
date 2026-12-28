@@ -38,6 +38,8 @@ En `nodes`, cada anotación lleva `ports: []`. Tanto `width` como `height` admit
 
 Es más cómodo crearlas con [Texto o Imagen](./annotations.md) y usar el YAML para retocarlas.
 
+En las anotaciones de texto, `showAuthor: true` activa [Mostrar autor](./annotations.md#author). Si omites el campo, la firma queda oculta. Sugar verifica `author` al guardar. Omite ese identificador en tus plantillas.
+
 ## Si el resultado es distinto {#checks}
 
 - **El puerto de origen o destino no existe.** Compara los `id`, no los nombres visibles.

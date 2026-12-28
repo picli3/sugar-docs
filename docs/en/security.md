@@ -1,6 +1,22 @@
-# Password and sessions
+# Security and sessions
 
-Open **Settings → Security and sessions**.
+Open **Settings → Security and sessions** to check how you can sign in and which sessions are active.
+
+## Connect or remove a sign-in method {#methods}
+
+Under **Sign-in methods**, you can link one account per provider. All connected methods open the same Sugar account.
+
+1. Click **Connect** next to Google, GitHub or X. If the provider is missing, ask your administrator.
+2. Enter your current password if you have one and your second factor if enabled. If you have no password and Sugar asks for a recent sign-in, sign out and back in. You have 10 minutes to make the change.
+3. Click **Continue with** your chosen provider, select the right account and return to Sugar. Check that the connection date appears.
+
+To disconnect a provider, click **Remove** and confirm. Your other sessions end. If this is your only available method, add another one first. Removing GitHub preserves [repository sync](./github.md). An identity already linked to another Sugar account cannot be connected here.
+
+## Add your first password {#passwordless}
+
+If you see **No password**, click **Add password**. Use at least 12 characters and at most 72 UTF-8 bytes. Confirm with your second factor if prompted. Other sessions end and you can still use the provider.
+
+You need a password to change your email, set up an authenticator, authorize GitHub repositories or close your account.
 
 ## Change your password {#password}
 

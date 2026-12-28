@@ -1,6 +1,6 @@
 # Mapa de ayuda de Sugar
 
-Base de revisión [Sugar 975ec5f](https://github.com/picli3/sugar/tree/975ec5fe9ef4336036bd45e7788c4b434895ca70). Se consultó también la guía de voltajes del checkout local b112600. Este registro queda fuera de la raíz pública.
+Base de revisión [Sugar a2fb3d2](https://github.com/picli3/sugar/tree/a2fb3d22dab62664305f99a35a822b4dac2800c0). Se consultó también la guía de voltajes del checkout local b112600. Este registro queda fuera de la raíz pública.
 
 ## Permisos
 
@@ -19,7 +19,7 @@ La clave identifica una tarea. Las rutas comparten sufijo para conservar página
 |---|---|---|---|---|---|---|
 | home | /docs/ | /docs/en/ | Menú lateral · índice y búsqueda | V | [D02](https://github.com/picli3/sugar-docs/issues/2) | lista |
 | gpio | /docs/gpio.html | /docs/en/gpio.html | Voltajes · rastrear un GPIO sin alimentación | E | [D03](https://github.com/picli3/sugar-docs/issues/3) | lista |
-| access | /docs/access.html | /docs/en/access.html | Acceso · registro, verificación y recuperación | V | [D04](https://github.com/picli3/sugar-docs/issues/4) | lista |
+| access | /docs/access.html | /docs/en/access.html | Acceso · registro, proveedores externos y recuperación | V | [D04](https://github.com/picli3/sugar-docs/issues/4) | lista |
 | start | /docs/start.html | /docs/en/start.html | Proyectos · crear desde plantilla, importar YAML y guardar | D | [D04](https://github.com/picli3/sugar-docs/issues/4) | lista |
 | projects | /docs/projects.html | /docs/en/projects.html | Proyectos · buscar, ordenar, filtrar y marcar favoritos | C | [D04](https://github.com/picli3/sugar-docs/issues/4) | lista |
 | previews | /docs/previews.html | /docs/en/previews.html | Proyectos · miniaturas y avisos de actualización | R | [D04](https://github.com/picli3/sugar-docs/issues/4) | lista |
@@ -28,7 +28,7 @@ La clave identifica una tarea. Las rutas comparten sufijo para conservar página
 | selection | /docs/selection.html | /docs/en/selection.html | Tablero · seleccionar, agrupar, duplicar y bloquear | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
 | wiring | /docs/wiring.html | /docs/en/wiring.html | Conexiones · añadir, quitar y ajustar recorridos | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
 | properties | /docs/properties.html | /docs/en/properties.html | Propiedades · editar instancia y campos visibles | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
-| annotations | /docs/annotations.html | /docs/en/annotations.html | Anotaciones · texto e imágenes | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
+| annotations | /docs/annotations.html | /docs/en/annotations.html | Anotaciones · texto, autoría e imágenes | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
 | drafts | /docs/drafts.html | /docs/en/drafts.html | Guardar · borrador local, YAML pendiente y conflictos | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
 | revisions | /docs/revisions.html | /docs/en/revisions.html | Historial · comparar revisiones | R | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
 | restore | /docs/restore.html | /docs/en/restore.html | Historial · restaurar y guardar una revisión | E | [D05](https://github.com/picli3/sugar-docs/issues/5) | lista |
@@ -46,8 +46,8 @@ La clave identifica una tarea. Las rutas comparten sufijo para conservar página
 | viewer | /docs/viewer.html | /docs/en/viewer.html | Visor · abrir enlaces públicos, privados y diagramas insertados | V | [D07](https://github.com/picli3/sugar-docs/issues/7) | lista |
 | export | /docs/export.html | /docs/en/export.html | Exportar · descargar PNG, SVG y YAML | R | [D07](https://github.com/picli3/sugar-docs/issues/7) | lista |
 | github | /docs/github.html | /docs/en/github.html | GitHub · conectar cuenta, elegir destino y sincronizar | P+E | [D07](https://github.com/picli3/sugar-docs/issues/7) | lista |
-| profile | /docs/profile.html | /docs/en/profile.html | Ajustes · perfil público, correo, idioma y tema | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |
-| security | /docs/security.html | /docs/en/security.html | Seguridad · contraseña, segundo factor y sesiones | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |
+| profile | /docs/profile.html | /docs/en/profile.html | Ajustes · perfil, foto, correo, idioma y tema | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |
+| security | /docs/security.html | /docs/en/security.html | Seguridad · métodos de acceso, contraseña, segundo factor y sesiones | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |
 | privacy | /docs/privacy.html | /docs/en/privacy.html | Privacidad · consultar tratamiento de datos | V | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |
 | data | /docs/data.html | /docs/en/data.html | Cuenta · descargar datos y solicitar cierre | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |
 | quotas | /docs/quotas.html | /docs/en/quotas.html | Consumo · revisar almacenamiento, límites y cuotas | C | [D08](https://github.com/picli3/sugar-docs/issues/8) | lista |

@@ -2,7 +2,11 @@
 
 Sugar puede enviar cada revisión guardada a un repositorio. Solo envía. No lee ni importa cambios desde GitHub. Necesitas una cuenta **dev** o **Admin**, y el administrador debe haber habilitado la conexión.
 
+[Entrar con GitHub](./access.md#external) no da acceso a tus repositorios. La instalación de la aplicación y la autorización de cada destino se hacen por separado.
+
 ## Conectar tu cuenta {#connect}
+
+Si entras con un proveedor y no tienes contraseña de Sugar, [añade una primero](./security.md#passwordless).
 
 1. En **Configuración → GitHub**, pulsa **Instalar la App en GitHub** y elige solo los repositorios que vayas a usar.
 2. Vuelve a Sugar, escribe tu contraseña actual y pulsa **Conectar con GitHub**.

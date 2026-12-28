@@ -11,6 +11,16 @@ Las anotaciones ayudan a explicar el diagrama. No tienen puertos, no se conectan
 
 ![Anotación de texto seleccionada y sus controles de formato](/images/es/annotations.png)
 
+## Mostrar quién escribió un texto {#author}
+
+1. Selecciona la anotación de texto. En **Propiedades**, activa **Mostrar autor**.
+2. Comprueba el nombre y la [foto de perfil](./profile.md#photo) dentro del marco. Si falta el nombre, Sugar muestra un identificador de miembro. Guarda la revisión para compartir el cambio con el equipo.
+3. Desmarca la opción para ocultar la firma. El autor registrado se conserva aunque otra persona edite el contenido.
+
+Sugar asigna la autoría al crear un texto. Si importas un proyecto, sus textos quedan a tu nombre. Escribir otro autor en el YAML no cambia la atribución verificada. Si un texto antiguo carece de autor registrado, la casilla estará desactivada.
+
+La firma solo es visible para el equipo. No aparece en el visor público, los enlaces compartidos ni las exportaciones del diagrama.
+
 ## Imagen {#image}
 
 1. Pulsa **Imagen**.

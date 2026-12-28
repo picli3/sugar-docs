@@ -6,7 +6,7 @@ If this is your first time, start with [Your first project](./start.md).
 
 ## Getting started {#start}
 
-- [Signing in](./access.md). Create your account or recover your password.
+- [Signing in](./access.md). Use email, Google, GitHub or X when available.
 - [Your first project](./start.md). Start from a template or a YAML file and save the first revision.
 - [Finding projects](./projects.md). Search, filter and mark favorites.
 - [Thumbnails and notices](./previews.md). Read project cards and outdated block notices.
@@ -18,7 +18,7 @@ If this is your first time, start with [Your first project](./start.md).
 - [Selecting and arranging](./selection.md). Group, lock, align and duplicate blocks.
 - [Connecting blocks](./wiring.md). Add, adjust and remove wires.
 - [Editing a block](./properties.md). Change details and ports in this project only.
-- [Text and images](./annotations.md). Add explanations to the diagram.
+- [Text and images](./annotations.md). Add notes and show who wrote them.
 - [Saving and drafts](./drafts.md). Recover changes and resolve conflicts.
 - [Comparing revisions](./revisions.md). See what changed between two versions.
 - [Restoring a revision](./restore.md). Return to a saved state.
@@ -45,8 +45,8 @@ If this is your first time, start with [Your first project](./start.md).
 
 ## Account and AI {#account}
 
-- [Profile and preferences](./profile.md). Change your name, email, language and theme.
-- [Password and sessions](./security.md). Protect your account and review its sessions.
+- [Profile and preferences](./profile.md). Change your photo, name, email, language and theme.
+- [Security and sessions](./security.md). Connect or remove sign-in methods and manage your password.
 - [Privacy](./privacy.md). See who can view your data and what leaves Sugar.
 - [Your data](./data.md). Download a copy or close your account.
 - [Usage and limits](./quotas.md). Check your storage and what to do if it runs out.
